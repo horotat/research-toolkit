@@ -1,0 +1,14 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "zotero-local",
+  "version": "0.1.0",
+  "description": "Connect a desktop assistant to Zotero through a locally installed Zotero MCP server.",
+  "author": {
+    "name": "Alireza Mahmoudi Kamelabad"
+  },
+  "displayName": "Zotero Local",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Find a paper in my library by title and show its DOI."
+  ]
+}

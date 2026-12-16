@@ -1,0 +1,40 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{researchlit}[2026/12/11 Missing citation markers and checklist]
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
+\definecolor{researchlitmark}{HTML}{983D00}
+\newcounter{researchlit}
+\providecommand*\ResearchLitLastCount{0}
+
+% A PDF destination at the sentence, independent of the surrounding section.
+\NewDocumentCommand{\litneeded}{o}{%
+  \stepcounter{researchlit}%
+  \hypertarget{researchlit.\arabic{researchlit}}{}%
+  \textcolor{researchlitmark}{\textbf{[LIT~\arabic{researchlit}%
+    \IfValueT{#1}{: #1}]}}%
+}
+
+% Use the previous full pass so the list can appear before the manuscript.
+\ExplSyntaxOn
+\NewDocumentCommand{\litchecklistentry}{}{%
+  Missing~citations
+  \int_compare:nNnTF {\ResearchLitLastCount} = {0}
+    {~(none)}
+    {\c_space_tl
+     \int_step_inline:nn {\ResearchLitLastCount}
+       {\int_compare:nNnT {##1} > {1} {,~}
+        \hyperlink{researchlit.##1}{\textcolor{researchlitmark}{##1}}}}%
+}
+\ExplSyntaxOff
+\NewDocumentCommand{\litchecklist}{}{%
+  \par\noindent\textbf{Remaining pre-submission checklist}%
+  \begin{itemize}\item \litchecklistentry\end{itemize}%
+}
+\AtEndDocument{%
+  \ifnum\value{researchlit}=\ResearchLitLastCount\relax\else
+    \PackageWarningNoLine{researchlit}{Citation marker count changed. Rerun LaTeX}%
+  \fi
+  \if@filesw
+    \immediate\write\@auxout{\string\gdef\string\ResearchLitLastCount{\arabic{researchlit}}}%
+  \fi
+}

@@ -1,0 +1,19 @@
+{
+  "name": "research-toolkit",
+  "owner": {
+    "name": "Alireza Mahmoudi Kamelabad"
+  },
+  "plugins": [
+    {
+      "name": "academic-research-toolkit",
+      "source": "./plugins/academic-research-toolkit"
+    },
+    {
+      "name": "zotero-local",
+      "source": "./plugins/zotero-local"
+    }
+  ],
+  "metadata": {
+    "description": "Academic research skills and an optional local Zotero connection."
+  }
+}

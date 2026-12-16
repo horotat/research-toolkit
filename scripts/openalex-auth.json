@@ -1,0 +1,13 @@
+{
+  "com.openai": {
+    "auth": {
+      "type": "oauth",
+      "authorizationUrl": "https://mcp.openalex.org/authorize",
+      "tokenUrl": "https://mcp.openalex.org/oauth/token",
+      "registrationUrl": "https://mcp.openalex.org/oauth/register",
+      "client": {
+        "mode": "dcr"
+      }
+    }
+  }
+}

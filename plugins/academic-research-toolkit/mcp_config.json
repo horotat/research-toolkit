@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "openalex": {
+      "serverUrl": "https://mcp.openalex.org/mcp"
+    }
+  }
+}

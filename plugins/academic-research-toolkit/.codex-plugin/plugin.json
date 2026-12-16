@@ -1,0 +1,22 @@
+{
+  "name": "academic-research-toolkit",
+  "version": "0.8.0",
+  "description": "Find papers, check claims against full text, flag missing citations and work with research data and documents.",
+  "author": {
+    "name": "Alireza Mahmoudi Kamelabad"
+  },
+  "interface": {
+    "displayName": "Academic Research Toolkit",
+    "shortDescription": "Find papers and check the evidence behind citations",
+    "developerName": "Alireza Mahmoudi Kamelabad",
+    "defaultPrompt": [
+      "Check my claim against this PDF and show the page.",
+      "Flag statements in this paragraph that need citations.",
+      "Find recent studies on spaced practice and list their DOIs."
+    ],
+    "websiteURL": "https://ai.ali.mk/research",
+    "logo": "./assets/logo.png"
+  },
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "zotero-local",
+  "version": "0.1.0",
+  "description": "Connect a desktop assistant to Zotero through a locally installed Zotero MCP server.",
+  "author": {
+    "name": "Alireza Mahmoudi Kamelabad"
+  }
+}

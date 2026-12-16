@@ -1,0 +1,8 @@
+{
+  "name": "research-toolkit-site",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{"pattern":"ai.ali.mk","custom_domain":true}],
+  "assets":{"directory":"./dist","html_handling":"drop-trailing-slash"}
+}

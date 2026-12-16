@@ -1,0 +1,32 @@
+{
+  "name": "research-toolkit",
+  "interface": {
+    "displayName": "Research Toolkit"
+  },
+  "plugins": [
+    {
+      "name": "academic-research-toolkit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/academic-research-toolkit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "zotero-local",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zotero-local"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

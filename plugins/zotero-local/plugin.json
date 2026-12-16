@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zotero-local",
+  "version": "0.1.0",
+  "description": "Connect a desktop assistant to Zotero through a locally installed Zotero MCP server.",
+  "author": {
+    "name": "Alireza Mahmoudi Kamelabad"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Zotero Local",
+        "shortDescription": "Optional desktop reference library connector",
+        "developerName": "Alireza Mahmoudi Kamelabad",
+        "defaultPrompt": [
+          "Find a paper in my library by title and show its DOI."
+        ],
+        "websiteURL": "https://ai.ali.mk/research",
+        "logo": "./assets/logo.svg"
+      }
+    }
+  }
+}
