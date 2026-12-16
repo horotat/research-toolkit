@@ -64,4 +64,4 @@ with (downloads/'SHA256SUMS').open('w') as f:
         with zipfile.ZipFile(file) as z:
             assert z.testzip() is None
             print(file.name, len(z.namelist()),'files')
-        print(hashlib.sha256(file.read_bytes()).hexdigest(),file.name,file=f)
+        print(hashlib.sha256(file.read_bytes()).hexdigest(),file.name,sep='  ',file=f)
