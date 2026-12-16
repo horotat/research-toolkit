@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Academic Research Toolkit · Ali M. Kamelabad</title>
+<title>Academic Research Toolkit</title>
 <meta name="description" content="Check a manuscript against its sources, find missing citations and work with Zotero. A research plugin for Claude Code, ChatGPT, Codex and Antigravity.">
 <link rel="canonical" href="https://ai.ali.mk/research">
 <link rel="icon" href="/research/logo.svg">
@@ -11,7 +11,7 @@
 <script defer src="/research/page.js"></script>
 </head>
 <body>
-<header><a class="brand" href="https://ali.mk/"><img src="/research/logo.svg" width="46" height="46" alt="">Ali M. Kamelabad</a><nav><a href="https://github.com/horotat/research-toolkit">GitHub ↗</a><a href="#zotero">Zotero</a><a href="https://ali.mk/posts/introducing-academic-research-toolkit/">Announcement ↗</a></nav></header>
+<header><a class="brand" href="/research"><img src="/research/logo.svg" width="46" height="46" alt="Academic Research Toolkit home"></a><nav><a href="https://github.com/horotat/research-toolkit">GitHub ↗</a><a href="#zotero">Zotero</a><a href="https://ali.mk/posts/introducing-academic-research-toolkit/">Announcement ↗</a></nav></header>
 <main>
 <section class="hero">
 <div>
@@ -28,26 +28,40 @@
 </figure>
 </section>
 <section class="setup" id="install">
-<div><h2>Install the toolkit</h2><p>Choose your assistant. These are direct downloads. You may need your workspace administrator to allow plugin uploads.</p><a class="minor" href="/research/SHA256SUMS">Verify the downloads</a></div>
+<div><h2>Install from GitHub</h2>
+<p>Choose your assistant to add the marketplace. The toolkit and Zotero Local are separate plugins.</p>
+<a class="minor" id="repository" href="https://github.com/horotat/research-toolkit">https://github.com/horotat/research-toolkit</a>
+<p><button type="button" data-copy="repository" hidden>Copy repository URL</button><span role="status"></span></p>
+</div>
 <div class="platforms">
 <details open><summary>Claude Code</summary>
-<p>Extract the <a href="/research/desktop.zip" download>desktop ZIP</a>. From the extracted folder containing <code>plugins</code>, run these commands in your terminal.</p>
-<pre><code>claude plugin marketplace add ./
+<p>Run the first command in your terminal to add the marketplace. The second installs only the toolkit.</p>
+<pre><code>claude plugin marketplace add horotat/research-toolkit
 claude plugin install academic-research-toolkit@research-toolkit</code></pre>
-<p>Restart Claude Code and check <code>/mcp</code> for OpenAlex. Keep the extracted folder for the local marketplace.</p></details>
+<p>Restart Claude Code and check <code>/mcp</code> for OpenAlex.</p></details>
 <details><summary>ChatGPT</summary>
-<p>Download the <a href="/research/academic-research-toolkit.zip" download>ChatGPT plugin ZIP</a> and leave it zipped. On ChatGPT web, open Plugins, choose <strong>Add ZIP file</strong> and select the file. If your workspace uses managed uploads, see <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt">OpenAI’s instructions</a>.</p><p>Connect OpenAlex when prompted. On the web, upload an authorised copy of your paper. The local Zotero companion requires a desktop client.</p></details>
-<details><summary>Codex</summary><p>Extract the <a href="/research/desktop.zip" download>desktop ZIP</a>. In the extracted folder, run these commands and start a new session.</p>
-<pre><code>codex plugin marketplace add .
+<p><strong>Workspace admins</strong> can open the <a href="https://admin.openai.com/">Admin Console</a> and choose Plugins → Add → Import marketplace. Paste the repository URL above into Source. Leave Path and Branch blank to follow the default branch.</p>
+<p>Authorise GitHub, review both imported plugins and choose who can install them. <a href="https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github">Daily sync</a> brings in future changes, including new plugins.</p>
+<p><strong>On desktop</strong>, if your app supports local marketplaces, use the first Codex command below. Refresh the Plugins directory and look for Research Toolkit.</p>
+<p><strong>On the web without marketplace access</strong>, download the <a href="/research/academic-research-toolkit.zip" download>ChatGPT plugin ZIP</a> and choose Plugins → Add ZIP file where available. Leave it zipped. Zotero Local requires a desktop client.</p></details>
+<details><summary>Codex</summary><p>Add the marketplace, install the toolkit and start a new session.</p>
+<pre><code>codex plugin marketplace add horotat/research-toolkit
 codex plugin add academic-research-toolkit@research-toolkit</code></pre></details>
-<details><summary>Antigravity</summary><p>Extract the <a href="/research/desktop.zip" download>desktop ZIP</a>. In the extracted folder, run the command below. Start a new conversation and check the plugin’s connections.</p>
-<pre><code>agy plugin install ./plugins/academic-research-toolkit</code></pre></details>
+<details><summary>Antigravity</summary><p>For the toolkit alone, clone the repository and install its plugin folder.</p>
+<pre><code>git clone https://github.com/horotat/research-toolkit.git
+agy plugin install ./research-toolkit/plugins/academic-research-toolkit</code></pre>
+<p>To install <strong>both the toolkit and Zotero Local</strong> in one step, use this command instead. Review the <a href="#zotero">Zotero requirements</a> first.</p>
+<pre><code>agy plugin install https://github.com/horotat/research-toolkit</code></pre>
+<p>Start a new conversation and check the plugin connections.</p></details>
+<details><summary>Manual downloads</summary>
+<p><a href="/research/desktop.zip" download>Desktop ZIP</a> · <a href="/research/academic-research-toolkit.zip" download>ChatGPT ZIP</a> · <a href="/research/SHA256SUMS">Checksums</a></p>
+<p>For a local marketplace, extract the desktop ZIP. In the folder containing <code>plugins</code>, run <code>claude plugin marketplace add ./</code> or <code>codex plugin marketplace add .</code> and then your client’s install command above. Keep the extracted folder. For Antigravity, run <code>agy plugin install ./plugins/academic-research-toolkit</code> there.</p></details>
 </div>
 </section>
 <section class="try"><h2>Try one sentence</h2>
 <div><p>Attach a paper you can share, paste a sentence that cites it and add this prompt.</p>
 <blockquote id="prompt">Check each claim in my sentence against the full paper. Give me the shortest relevant passage, its page and any words that go beyond the evidence. If you can’t verify a claim, say why. Leave the draft unchanged.</blockquote>
-<button type="button" hidden>Copy prompt</button><span role="status"></span>
+<button type="button" data-copy="prompt" hidden>Copy prompt</button><span role="status"></span>
 <p>Read the surrounding paragraph yourself. A page number makes a judgement easier to check. It can still be wrong.</p></div></section>
 <section id="zotero"><h2>Connect Zotero</h2><div>
 <p>Already connected? Use your existing tools. Otherwise, the optional desktop plugin runs <a href="https://github.com/54yyyu/zotero-mcp">Zotero MCP</a> on your computer.</p>
@@ -55,8 +69,8 @@ codex plugin add academic-research-toolkit@research-toolkit</code></pre></detail
 <li>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, then install the connector and check that your terminal can find it.
 <pre><code>uv tool install zotero-mcp-server==0.4.1
 zotero-mcp version</code></pre></li>
-<li>After the desktop setup above, run the command for your client. Restart it and ask for the DOI of a paper you know.</li></ol>
-<dl><dt>Claude Code</dt><dd><code>claude plugin install zotero-local@research-toolkit</code></dd><dt>Codex</dt><dd><code>codex plugin add zotero-local@research-toolkit</code></dd><dt>Antigravity</dt><dd><code>agy plugin install ./plugins/zotero-local</code></dd></dl>
+<li>If you already installed both plugins, skip the install command. Otherwise, use the command for your client. Restart it and ask for the DOI of a paper you know.</li></ol>
+<dl><dt>Claude Code</dt><dd><code>claude plugin install zotero-local@research-toolkit</code></dd><dt>Codex</dt><dd><code>codex plugin add zotero-local@research-toolkit</code></dd><dt>Antigravity</dt><dd>From the folder where you cloned the repository, run <code>agy plugin install ./research-toolkit/plugins/zotero-local</code>.</dd></dl>
 <p>Review the tools you enable. The connector can expose write tools. The skills ask for a preview and approval before saving. Keep write access off if you only need to read.</p>
 </div></section>
 <section id="privacy"><h2>Privacy and data use</h2><div><p>The toolkit has no central server that receives your manuscripts or Zotero library. This page serves static files through Cloudflare. It has no upload form or analytics script. Your assistant processes the text, files and tool results you share. Literature searches send queries to OpenAlex or another provider you choose. Connecting a local library can send retrieved material to your AI provider.</p><p>Use material you’re allowed to share. Check your institutional rules before using unpublished work, sensitive data or licensed articles. To stop sharing, disconnect the provider in your assistant and disable the plugin. Retention and deletion of data already shared depend on each service. See the <a href="https://openalex.org/OpenAlex_privacy_policy.pdf">OpenAlex privacy policy</a>. For toolkit questions, <a href="https://ali.mk/work/contact/">contact the maintainer</a> without including private research material.</p></div></section>
