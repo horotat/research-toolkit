@@ -1,0 +1,13 @@
+Academic Research Toolkit
+Copyright 2026 Alireza Mahmoudi Kamelabad
+
+Original research workflows, LaTeX citation helper, packaging, integration
+configuration and website by Alireza Mahmoudi Kamelabad.
+
+This distribution includes document and data skills from Anthropic.
+The original licences and notices for these components are retained in
+the skill directories and the upstream directory of the research plugin.
+See upstream/SOURCES.md there for the source revisions.
+
+OpenAlex and Zotero MCP are independent services or software connected
+by configuration. Their operators and authors retain their own rights.

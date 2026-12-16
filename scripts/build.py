@@ -32,10 +32,13 @@ for path in tracked:
 def package(name, directory, include):
     with zipfile.ZipFile(downloads/name,'w',compression=zipfile.ZIP_DEFLATED) as archive:
         for path in tracked:
-            if not path.is_relative_to(directory):
-                continue
-            rel=path.relative_to(directory)
-            if not include(rel):
+            if path in (Path('LICENSE'), Path('NOTICE'), Path('CITATION.cff')):
+                rel=path
+            elif path.is_relative_to(directory):
+                rel=path.relative_to(directory)
+                if not include(rel):
+                    continue
+            else:
                 continue
             data=(ROOT/path).read_bytes()
             if path.suffix=='.json':
@@ -52,6 +55,7 @@ def package(name, directory, include):
             info.external_attr=(0o100755 if (ROOT/path).stat().st_mode & 0o111 else 0o100644)<<16
             archive.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED)
 
+shutil.copyfile(ROOT/'CITATION.cff', downloads/'CITATION.cff')
 core=Path('plugins/academic-research-toolkit')
 assert len(list((ROOT/core).glob('skills/*/SKILL.md')))==20
 shutil.copyfile(ROOT/core/'assets/logo.svg',downloads/'logo.svg')

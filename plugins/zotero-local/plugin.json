@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zotero-local",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connect a desktop assistant to Zotero through a locally installed Zotero MCP server.",
   "author": {
     "name": "Alireza Mahmoudi Kamelabad"
@@ -16,7 +16,8 @@
           "Find a paper in my library by title and show its DOI."
         ],
         "websiteURL": "https://ai.ali.mk/research",
-        "logo": "./assets/logo.svg"
+        "logo": "./assets/logo.svg",
+        "privacyPolicyURL": "https://ai.ali.mk/research#privacy"
       }
     }
   }

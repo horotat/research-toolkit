@@ -24,3 +24,9 @@ Inspect quotations, locators and conclusions yourself. Keep confidential drafts 
 ## Build
 
 Run `python3 scripts/build.py` from a Git checkout. It rebuilds dist/ from tracked sources. The web ZIP includes only the portable plugin and its resources. The desktop ZIP contains the marketplaces and both plugins. Verify downloads using [SHA256SUMS](https://ai.ali.mk/research/SHA256SUMS). Run `claude plugin validate .` and `agy plugin validate` on each plugin directory before a release.
+
+## Licence and attribution
+
+The original work is licensed under [Apache 2.0](LICENSE). Retain applicable attribution notices when redistributing it. See [NOTICE](NOTICE) and [third-party credits](plugins/academic-research-toolkit/upstream/SOURCES.md).
+
+If you use the toolkit in your research, please cite the software using [CITATION.cff](CITATION.cff). A scholarly citation is appreciated and voluntary.

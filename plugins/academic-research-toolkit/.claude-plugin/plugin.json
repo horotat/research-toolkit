@@ -1,8 +1,10 @@
 {
   "name": "academic-research-toolkit",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Find papers, check claims against full text, flag missing citations and work with research data and documents.",
   "author": {
     "name": "Alireza Mahmoudi Kamelabad"
-  }
+  },
+  "privacyPolicyUrl": "https://ai.ali.mk/research#privacy",
+  "license": "Apache-2.0"
 }
