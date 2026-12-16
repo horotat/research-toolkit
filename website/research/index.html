@@ -11,16 +11,22 @@
 <script defer src="/research/page.js"></script>
 </head>
 <body>
-<header><a class="brand" href="/research"><img src="/research/logo.svg" width="46" height="46" alt="Academic Research Toolkit home"></a><nav><a href="https://github.com/horotat/research-toolkit">GitHub ↗</a><a href="#zotero">Zotero</a><a href="#contribute">Contribute</a></nav></header>
+<header><a class="brand" href="/research"><img src="/research/logo.svg" width="46" height="46" alt="Academic Research Toolkit home"></a><nav><a class="source" href="https://github.com/horotat/research-toolkit"><img class="app-logo" src="/research/icons/github.svg" width="24" height="24" alt="">GitHub <svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#external"></use></svg></a><a href="#zotero">Zotero</a><a href="#contribute">Contribute</a></nav></header>
 <main>
 <section class="hero">
 <div>
 <h1>Academic<br>Research<br>Toolkit</h1>
-<p>A growing collection of skills for academic research. Find and read papers, analyse data, make figures and write up your results with Claude Code, ChatGPT, Codex or Antigravity.</p>
+<p>A growing collection of skills for academic research. Find and read papers, analyse data, make figures and write up your results.</p>
+<ul class="compatibility" aria-label="Installation by app">
+<li><a href="#install-claude"><img class="app-logo" src="/research/icons/claude.svg" width="24" height="24" alt="">Claude Code</a></li>
+<li><a href="#install-chatgpt"><img class="app-logo" src="/research/icons/chatgpt.svg" width="24" height="24" alt="">ChatGPT</a></li>
+<li><a href="#install-codex"><img class="app-logo" src="/research/icons/codex.svg" width="24" height="24" alt="">Codex</a></li>
+<li><a href="#install-antigravity"><img class="app-logo" src="/research/icons/antigravity.svg" width="24" height="24" alt="">Antigravity</a></li>
+</ul>
 <a class="button" href="#install">Get the toolkit <span aria-hidden="true">↓</span></a> <a class="example-link" href="#examples">Try an example</a>
 </div>
 <figure>
-<figcaption>Exploring a dataset <span>Fictional example</span></figcaption>
+<figcaption><span class="topic"><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#data"></use></svg>Exploring a dataset</span> <span>Fictional example</span></figcaption>
 <blockquote>“My spreadsheet has <mark>1,200 rows.</mark> How many learners took part?”</blockquote>
 <div class="comment"><svg viewBox="0 0 90 60" aria-hidden="true"><path d="M75 50Q16 57 13 6M3 19L13 5L26 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>What does one row mean?</div>
 <div class="evidence"><b>Data check</b>Each row records one answer. There are 60 distinct learner IDs, each with 20 answers.</div>
@@ -31,60 +37,86 @@
 <div><h2>What are you working on?</h2>
 <p>Choose a task and try the prompt in your assistant. For searches, connect OpenAlex. For the other examples, add a paper, dataset or draft you can share.</p>
 <a href="https://github.com/horotat/research-toolkit/tree/main/plugins/academic-research-toolkit/skills">Browse all skills on GitHub ↗</a></div>
-<div><details open><summary>Find and read papers</summary>
+<div><details open><summary><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#search"></use></svg>Find and read papers</summary>
 <blockquote id="example-search">Search OpenAlex for studies of vocabulary practice that tested recall after at least a week. Show the search terms and filters. For each paper, tell me where you found the test date or mark it as unknown.</blockquote>
-<button type="button" data-copy="example-search" hidden>Copy prompt</button><span role="status"></span></details>
-<details><summary>Explore a dataset</summary>
+<button type="button" data-copy="example-search" hidden><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#copy"></use></svg>Copy prompt</button><span role="status"></span></details>
+<details><summary><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#data"></use></svg>Explore a dataset</summary>
 <blockquote id="example-data">What does each row in this spreadsheet represent? Count unique learners and observations separately. Check for duplicate records and missing sessions. Show your reasoning before changing anything.</blockquote>
-<button type="button" data-copy="example-data" hidden>Copy prompt</button><span role="status"></span></details>
-<details><summary>Make a figure</summary>
+<button type="button" data-copy="example-data" hidden><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#copy"></use></svg>Copy prompt</button><span role="status"></span></details>
+<details><summary><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#figure"></use></svg>Make a figure</summary>
 <blockquote id="example-figure">Plot each learner’s score at the first and second tests. Connect scores from the same learner, show unpaired scores separately and explain how you handled missing values.</blockquote>
-<button type="button" data-copy="example-figure" hidden>Copy prompt</button><span role="status"></span></details>
-<details><summary>Write and present results</summary>
+<button type="button" data-copy="example-figure" hidden><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#copy"></use></svg>Copy prompt</button><span role="status"></span></details>
+<details><summary><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#writing"></use></svg>Write and present results</summary>
 <blockquote id="example-writing">Turn this results section into two slides for a mixed audience. Give each slide one clear finding, preserve the uncertainty and write a short speaker note explaining the figure.</blockquote>
-<button type="button" data-copy="example-writing" hidden>Copy prompt</button><span role="status"></span></details>
-<details><summary>Check a citation</summary>
+<button type="button" data-copy="example-writing" hidden><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#copy"></use></svg>Copy prompt</button><span role="status"></span></details>
+<details><summary><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#evidence"></use></svg>Check a citation</summary>
 <blockquote id="example-evidence">Check this sentence against the full paper. Show the shortest relevant passage, its page and any words that go beyond the evidence. Leave my draft unchanged.</blockquote>
-<button type="button" data-copy="example-evidence" hidden>Copy prompt</button><span role="status"></span></details></div></section>
+<button type="button" data-copy="example-evidence" hidden><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#copy"></use></svg>Copy prompt</button><span role="status"></span></details></div></section>
 <section class="setup" id="install">
-<div><h2>Install from GitHub</h2>
-<p>Choose your assistant to add the marketplace. The toolkit and Zotero Local are separate plugins.</p>
-<a class="minor" id="repository" href="https://github.com/horotat/research-toolkit">https://github.com/horotat/research-toolkit</a>
-<p><button type="button" data-copy="repository" hidden>Copy repository URL</button><span role="status"></span></p>
+<div class="install-intro">
+<h2>Install from GitHub</h2>
+<p>Choose your app for setup and updates. You can add Zotero Local separately.</p>
+<div class="repo-control">
+<a id="repository" href="https://github.com/horotat/research-toolkit" aria-label="Open horotat/research-toolkit on GitHub"><img class="app-logo" src="/research/icons/github.svg" width="24" height="24" alt=""><span>horotat/<strong>research-toolkit</strong></span><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#external"></use></svg></a>
+<button type="button" class="repo-copy" data-copy="repository" aria-label="Copy repository URL" hidden><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#copy"></use></svg><span class="tooltip">Copy URL</span></button>
+<span class="repo-status" role="status"></span>
+</div>
+<p class="release"><a href="https://github.com/horotat/research-toolkit/releases/latest">Release notes ↗</a></p>
 </div>
 <div class="platforms">
-<details open><summary>Claude Code</summary>
+<div class="picker" hidden aria-label="Choose your app"></div>
+<div class="app-panel" id="install-claude">
+<h3><img class="app-logo" src="/research/icons/claude.svg" width="24" height="24" alt="">Claude Code</h3>
 <p>Run the first command in your terminal to add the marketplace. The second installs only the toolkit.</p>
 <pre><code>claude plugin marketplace add horotat/research-toolkit
 claude plugin install academic-research-toolkit@research-toolkit</code></pre>
-<p>Restart Claude Code and check <code>/mcp</code> for OpenAlex.</p></details>
-<details><summary>ChatGPT</summary>
-<p><strong>Workspace admins</strong> can open the <a href="https://admin.openai.com/">Admin Console</a> and choose Plugins → Add → Import marketplace. Paste the repository URL above into Source. Leave Path and Branch blank to follow the default branch.</p>
+<p>Restart Claude Code and check <code>/mcp</code> for OpenAlex.</p>
+<details class="update"><summary><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#refresh"></use></svg>How to update</summary>
+<p>For automatic updates, open <code>/plugin</code> → Marketplaces → research-toolkit and enable auto-update. It’s normally off for third-party marketplaces. To update manually, run both commands and restart Claude Code.</p><pre><code>claude plugin marketplace update research-toolkit
+claude plugin update academic-research-toolkit@research-toolkit</code></pre></details>
+</div>
+<div class="app-panel" id="install-chatgpt">
+<h3><img class="app-logo" src="/research/icons/chatgpt.svg" width="24" height="24" alt="">ChatGPT</h3>
+<p><strong>Workspace admins</strong> can open the <a href="https://admin.openai.com/">Admin Console</a> and choose Plugins → Add → Import marketplace. Paste the repository URL from the GitHub button into Source. Leave Path and Branch blank to follow the default branch.</p>
 <p>Authorise GitHub, review both imported plugins and choose who can install them. <a href="https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github">Daily sync</a> brings in future changes, including new plugins.</p>
-<p><strong>On desktop</strong>, if your app supports local marketplaces, use the first Codex command below. Refresh the Plugins directory and look for Research Toolkit.</p>
-<p><strong>On the web without marketplace access</strong>, download the <a href="/research/academic-research-toolkit.zip" download>ChatGPT plugin ZIP</a> and choose Plugins → Add ZIP file where available. Leave it zipped. Zotero Local requires a desktop client.</p></details>
-<details><summary>Codex</summary><p>Add the marketplace, install the toolkit and start a new session.</p>
+<p><strong>On desktop</strong>, if your app supports local marketplaces, run <code>codex plugin marketplace add horotat/research-toolkit</code>. Refresh the Plugins directory and look for Research Toolkit.</p>
+<p><strong>On the web without marketplace access</strong>, download the <a href="/research/academic-research-toolkit.zip" download>ChatGPT plugin ZIP</a> and choose Plugins → Add ZIP file where available. Leave it zipped. Zotero Local requires a desktop client.</p>
+<details class="update"><summary><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#refresh"></use></svg>How to update</summary>
+<p>GitHub workspace imports sync daily by default. Admins can choose <strong>Sync now</strong> under Plugins → Marketplaces. A pinned commit stays fixed.</p><p>For manual installs, download the latest <a href="/research/academic-research-toolkit.zip">ChatGPT ZIP</a> and use <strong>Upload new version</strong> where available. <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt">Check upload permissions</a>.</p></details>
+</div>
+<div class="app-panel" id="install-codex">
+<h3><img class="app-logo" src="/research/icons/codex.svg" width="24" height="24" alt="">Codex</h3>
+<p>Add the marketplace, install the toolkit and start a new session.</p>
 <pre><code>codex plugin marketplace add horotat/research-toolkit
-codex plugin add academic-research-toolkit@research-toolkit</code></pre></details>
-<details><summary>Antigravity</summary><p>For the toolkit alone, clone the repository and install its plugin folder.</p>
+codex plugin add academic-research-toolkit@research-toolkit</code></pre>
+<details class="update"><summary><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#refresh"></use></svg>How to update</summary>
+<p>Refresh the GitHub marketplace and start a new session. This updates the installed toolkit and any other plugins you installed from this marketplace.</p><pre><code>codex plugin marketplace upgrade research-toolkit</code></pre></details>
+</div>
+<div class="app-panel" id="install-antigravity">
+<h3><img class="app-logo" src="/research/icons/antigravity.svg" width="24" height="24" alt="">Antigravity</h3>
+<p>For the toolkit alone, clone the repository and install its plugin folder.</p>
 <pre><code>git clone https://github.com/horotat/research-toolkit.git
 agy plugin install ./research-toolkit/plugins/academic-research-toolkit</code></pre>
 <p>To install <strong>both the toolkit and Zotero Local</strong> in one step, use this command instead. Review the <a href="#zotero">Zotero requirements</a> first.</p>
 <pre><code>agy plugin install https://github.com/horotat/research-toolkit</code></pre>
-<p>Start a new conversation and check the plugin connections.</p></details>
-<details><summary>Manual downloads</summary>
+<p>Start a new conversation and check the plugin connections.</p>
+<details class="update"><summary><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#refresh"></use></svg>How to update</summary>
+<p>For the toolkit alone, run these from the folder containing your clone, then restart the client.</p><pre><code>git -C research-toolkit pull --ff-only
+agy plugin install ./research-toolkit/plugins/academic-research-toolkit</code></pre><p>If you installed both plugins directly from GitHub, repeat the two-plugin installation command instead.</p></details>
+</div>
+<details><summary><svg class="icon" aria-hidden="true"><use href="/research/icons/ui.svg#download"></use></svg>Manual downloads</summary>
 <p><a href="/research/desktop.zip" download>Desktop ZIP</a> · <a href="/research/academic-research-toolkit.zip" download>ChatGPT ZIP</a> · <a href="/research/SHA256SUMS">Checksums</a></p>
 <p>For a local marketplace, extract the desktop ZIP. In the folder containing <code>plugins</code>, run <code>claude plugin marketplace add ./</code> or <code>codex plugin marketplace add .</code> and then your client’s install command above. Keep the extracted folder. For Antigravity, run <code>agy plugin install ./plugins/academic-research-toolkit</code> there.</p></details>
 </div>
 </section>
-<section id="zotero"><h2>Connect Zotero</h2><div>
+<section id="zotero"><h2 class="zotero-heading"><img class="app-logo" src="/research/icons/zotero.svg" width="24" height="24" alt="">Connect Zotero</h2><div>
 <p>Already connected? Use your existing tools. Otherwise, the optional desktop plugin runs <a href="https://github.com/54yyyu/zotero-mcp">Zotero MCP</a> on your computer.</p>
 <ol><li>Open Zotero. In Settings → Advanced, allow other applications on this computer to communicate with Zotero.</li>
 <li>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, then install the connector and check that your terminal can find it.
 <pre><code>uv tool install zotero-mcp-server==0.4.1
 zotero-mcp version</code></pre></li>
 <li>If you already installed both plugins, skip the install command. Otherwise, use the command for your client. Restart it and ask for the DOI of a paper you know.</li></ol>
-<dl><dt>Claude Code</dt><dd><code>claude plugin install zotero-local@research-toolkit</code></dd><dt>Codex</dt><dd><code>codex plugin add zotero-local@research-toolkit</code></dd><dt>Antigravity</dt><dd>From the folder where you cloned the repository, run <code>agy plugin install ./research-toolkit/plugins/zotero-local</code>.</dd></dl>
+<dl><dt><img class="app-logo" src="/research/icons/claude.svg" width="24" height="24" alt="">Claude Code</dt><dd><code>claude plugin install zotero-local@research-toolkit</code></dd><dt><img class="app-logo" src="/research/icons/codex.svg" width="24" height="24" alt="">Codex</dt><dd><code>codex plugin add zotero-local@research-toolkit</code></dd><dt><img class="app-logo" src="/research/icons/antigravity.svg" width="24" height="24" alt="">Antigravity</dt><dd>From the folder where you cloned the repository, run <code>agy plugin install ./research-toolkit/plugins/zotero-local</code>.</dd></dl>
 <p>Review the tools you enable. The connector can expose write tools. The skills ask for a preview and approval before saving. Keep write access off if you only need to read.</p>
 </div></section>
 <section id="contribute"><h2>Suggest the next skill</h2>
@@ -98,5 +130,5 @@ zotero-mcp version</code></pre></li>
 <p><a href="/research/CITATION.cff" download>Download the citation file</a> · <a href="https://github.com/horotat/research-toolkit/blob/main/LICENSE">Apache 2.0 licence</a> · <a href="https://github.com/horotat/research-toolkit/blob/main/NOTICE">Attribution</a></p>
 </div></section>
 </main>
-<footer><span>Academic Research Toolkit · 0.8.1</span><a href="https://ali.mk/posts/introducing-academic-research-toolkit/">Announcement ↗</a><a href="https://ali.mk/projects/academic-research-toolkit/">Project on ali.mk ↗</a></footer>
+<footer><span>Academic Research Toolkit · 0.8.1</span><a href="https://ali.mk/posts/introducing-academic-research-toolkit/">Announcement ↗</a><a href="/research/icons/credits.txt">Icon credits</a><a href="https://ali.mk/projects/academic-research-toolkit/">Project on ali.mk ↗</a></footer>
 </body></html>
