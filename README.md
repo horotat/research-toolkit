@@ -1,15 +1,15 @@
 # Academic Research Toolkit
 
-Start with [the setup guide and downloads](https://ai.ali.mk/research). To try it, give your assistant one paper you can share and one sentence that cites it.
+A growing collection of skills for academic research. Use them to search the literature, read papers, explore data, make figures, draft a manuscript or prepare a talk. Each skill gives your assistant a repeatable way to approach one task.
 
-> Which words in this sentence go beyond what the paper measured? Show the passage and page. Mark anything you cannot verify and leave the draft unchanged.
+[Try a research workflow](https://ai.ali.mk/research#examples) · [Install from GitHub](https://ai.ali.mk/research#install) · [Propose a new skill](CONTRIBUTING.md)
 
 ## Install
 
 - **Claude Code** — run `/plugin install academic-research-toolkit --marketplace horotat/research-toolkit`.
-- **ChatGPT web** — download the [plugin ZIP](https://ai.ali.mk/research/academic-research-toolkit.zip) and choose Plugins → Add ZIP file where available. Leave the file zipped.
+- **ChatGPT** — workspace admins can [import this repository as a marketplace](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github). For a manual web install, download the [plugin ZIP](https://ai.ali.mk/research/academic-research-toolkit.zip) and choose Plugins → Add ZIP file where available. Leave the file zipped.
 - **Codex** — run `codex plugin marketplace add horotat/research-toolkit`, then `codex plugin add academic-research-toolkit@research-toolkit`.
-- **Antigravity** — download and extract the [desktop bundle](https://ai.ali.mk/research/desktop.zip). In that folder run `agy plugin install ./plugins/academic-research-toolkit`.
+- **Antigravity** — clone the repository and run `agy plugin install ./plugins/academic-research-toolkit` inside it. The direct repository command installs both plugins, including Zotero Local.
 
 Restart your client. For literature searches, authorise OpenAlex with your own account. Local file access, OCR and script execution depend on the host and installed dependencies. Direct installation is separate from listing in a vendor directory.
 
@@ -23,9 +23,9 @@ Inspect quotations, locators and conclusions yourself. Keep confidential drafts 
 
 ## Contribute
 
-Contributions are very welcome. [Open an issue](https://github.com/horotat/research-toolkit/issues/new) to share a citation check that went wrong, suggest a workflow from your field or flag a confusing setup step. Please use public or fictional examples and keep private research data out of reports.
+Contributions are very welcome. What part of your research do you keep doing by hand? [Suggest a skill](https://github.com/horotat/research-toolkit/issues/new) with a sample input, the result you need and a decision that should stay with the researcher. Reports of errors and improvements to existing skills are welcome too. Please use public or fictional examples and keep private research data out of reports.
 
-The [contribution guide](https://github.com/horotat/research-toolkit/blob/main/CONTRIBUTING.md) includes a sample report, directions for editing a skill and instructions for testing and submitting a pull request.
+The [contribution guide](https://github.com/horotat/research-toolkit/blob/main/CONTRIBUTING.md) includes an example proposal, directions for adding a skill and instructions for testing and submitting a pull request.
 
 ## Build
 

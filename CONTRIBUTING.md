@@ -1,29 +1,47 @@
 # Contributing to Academic Research Toolkit
 
-Contributions are very welcome. A single sentence that exposes a mistake can improve a skill for everyone who uses it.
+Contributions are very welcome. A new skill can start with a task you repeat in your own research. You can describe it in an issue, share a test case or write the instructions yourself.
 
-## Report a problem or suggest a workflow
+## Propose a new skill
 
-[Search existing issues](https://github.com/horotat/research-toolkit/issues) and add your example to a matching discussion, or [open a new issue](https://github.com/horotat/research-toolkit/issues/new). You can do this without writing code.
+[Check existing issues](https://github.com/horotat/research-toolkit/issues) and [suggest a skill](https://github.com/horotat/research-toolkit/issues/new). No code is needed. Walk us through a small example and explain how you would judge the result.
 
-For a problem, include the assistant and toolkit version if known, the smallest prompt or steps that reproduce it, what happened and what you expected. For a citation check, a public DOI or link and a page or table number are especially useful.
+Here’s an example proposal for a future skill that compares research methods.
 
-Here’s a fictional example you can adapt.
+- **Task** — Compare how studies measure vocabulary retention.
+- **Input** — Three public papers with different testing schedules.
+- **Output** — A table with one row per study, the test format, the delay between practice and testing, and the page that reports it.
+- **Uncertainty** — If the authors say “later” without a date, record the delay as unknown. Leave the decision about whether to group studies to the researcher.
+- **Test** — Include a paper with both immediate and delayed tests. The table should preserve both time points.
 
-- **Task** — Check the claim “Practice improved long-term retention.”
-- **Evidence** — The study tested recall only at the end of the session.
-- **Observed** — The assistant accepted the whole sentence.
-- **Expected** — Flag “long-term” and ask for evidence from a delayed test.
+## Improve an existing skill
 
-For a new workflow, describe the research question, what you start with and what a useful result would look like. If a setup step was confusing, tell us where you got stuck and what worked for you.
+[Report a problem](https://github.com/horotat/research-toolkit/issues/new) with your assistant and toolkit version, a short prompt, what happened and what you expected. For example, an analysis might count repeated observations as separate participants. A small invented table showing the difference is a useful test case. For a citation check, a public DOI and page number can help reproduce the problem.
 
 **Issues, pull requests and commit history are public.** Use invented examples or public sources you can share. Leave out participant information, private drafts, credentials, personal file paths, library exports and restricted PDFs. Check screenshots and logs before posting. For sensitive concerns, [contact the maintainer](https://ali.mk/work/contact/) with a brief description and no confidential material.
+
+## Write a skill
+
+Create a folder such as `plugins/academic-research-toolkit/skills/compare-methods/` and put a `SKILL.md` file inside it. Use a short lowercase name with hyphens. The name in the file must match the folder. Here’s a starting point for the proposal above.
+
+```markdown
+---
+name: compare-methods
+description: Compare methods across full research papers when a researcher asks how studies measured the same outcome.
+---
+
+Ask which outcome to compare. Identify the design, measure and timing in each paper.
+Report a table with a page or section for each entry. Keep multiple time points.
+Mark missing details as unknown and flag differences for the researcher to review.
+```
+
+Include any prerequisites, the expected output and what to do when information is missing. Explain how to check the result. Add new files to Git before building so the packager can find them.
 
 ## Send a change
 
 1. Fork the [repository](https://github.com/horotat/research-toolkit) and create a branch from `main`. Small wording fixes are welcome. For a larger idea, opening an issue first can save work.
 2. Keep the change focused. Research workflows live in [skills](plugins/academic-research-toolkit/skills). Each skill has a `SKILL.md` file. See [Zotero Local](plugins/zotero-local) for the optional connector and [website/research](website/research) for the setup guide.
-3. Try the same example before and after the change. For the retention example, also try a study with a six-month follow-up. The skill should distinguish the two cases. For setup changes, list the client and steps you tested.
+3. Try the same example before and after the change. For a new skill, try both a typical case and one with missing or ambiguous information. For setup changes, list the client and steps you tested.
 4. [Open a pull request](https://github.com/horotat/research-toolkit/compare) against `main`. Explain what changed, link any related issue, describe your checks and mention anything you couldn’t test. Keep generated files and local configuration out of the pull request.
 
 ## Check a local build

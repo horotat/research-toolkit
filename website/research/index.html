@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Academic Research Toolkit</title>
-<meta name="description" content="Check a manuscript against its sources, find missing citations and work with Zotero. A research plugin for Claude Code, ChatGPT, Codex and Antigravity.">
+<meta name="description" content="A growing collection of AI skills for literature searches, data analysis, visualisation, academic writing and presentations. Explore examples and suggest a skill.">
 <link rel="canonical" href="https://ai.ali.mk/research">
 <link rel="icon" href="/research/logo.svg">
 <link rel="stylesheet" href="/research/style.css">
@@ -16,17 +16,36 @@
 <section class="hero">
 <div>
 <h1>Academic<br>Research<br>Toolkit</h1>
-<p>Find papers, check what a citation supports and mark what still needs a source. Twenty skills for Claude Code, ChatGPT, Codex and Antigravity.</p>
-<a class="button" href="#install">Get the toolkit <span aria-hidden="true">↓</span></a>
+<p>A growing collection of skills for academic research. Find and read papers, analyse data, make figures and write up your results with Claude Code, ChatGPT, Codex or Antigravity.</p>
+<a class="button" href="#install">Get the toolkit <span aria-hidden="true">↓</span></a> <a class="example-link" href="#examples">Try an example</a>
 </div>
 <figure>
-<figcaption>Example citation check <span>Illustrative study</span></figcaption>
-<blockquote>“Practice improved <mark>long‑term retention</mark> of new words.”</blockquote>
-<div class="comment"><svg viewBox="0 0 90 60" aria-hidden="true"><path d="M75 50Q16 57 13 6M3 19L13 5L26 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>How long after practice?</div>
-<div class="evidence"><b>Results, p. 4</b>“The practice group recalled more words on the immediate test. We did not test recall again.”</div>
-<p class="result"><strong>Partially supported.</strong> The test measured immediate recall. A claim about later retention needs a delayed test.</p>
+<figcaption>Exploring a dataset <span>Fictional example</span></figcaption>
+<blockquote>“My spreadsheet has <mark>1,200 rows.</mark> How many learners took part?”</blockquote>
+<div class="comment"><svg viewBox="0 0 90 60" aria-hidden="true"><path d="M75 50Q16 57 13 6M3 19L13 5L26 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>What does one row mean?</div>
+<div class="evidence"><b>Data check</b>Each row records one answer. There are 60 distinct learner IDs, each with 20 answers.</div>
+<p class="result"><strong>60 learners</strong> if each person has one unique ID. Use the learner count when reporting the sample size and the answer count when describing the observations.</p>
 </figure>
 </section>
+<section class="try" id="examples">
+<div><h2>What are you working on?</h2>
+<p>Choose a task and try the prompt in your assistant. For searches, connect OpenAlex. For the other examples, add a paper, dataset or draft you can share.</p>
+<a href="https://github.com/horotat/research-toolkit/tree/main/plugins/academic-research-toolkit/skills">Browse all skills on GitHub ↗</a></div>
+<div><details open><summary>Find and read papers</summary>
+<blockquote id="example-search">Search OpenAlex for studies of vocabulary practice that tested recall after at least a week. Show the search terms and filters. For each paper, tell me where you found the test date or mark it as unknown.</blockquote>
+<button type="button" data-copy="example-search" hidden>Copy prompt</button><span role="status"></span></details>
+<details><summary>Explore a dataset</summary>
+<blockquote id="example-data">What does each row in this spreadsheet represent? Count unique learners and observations separately. Check for duplicate records and missing sessions. Show your reasoning before changing anything.</blockquote>
+<button type="button" data-copy="example-data" hidden>Copy prompt</button><span role="status"></span></details>
+<details><summary>Make a figure</summary>
+<blockquote id="example-figure">Plot each learner’s score at the first and second tests. Connect scores from the same learner, show unpaired scores separately and explain how you handled missing values.</blockquote>
+<button type="button" data-copy="example-figure" hidden>Copy prompt</button><span role="status"></span></details>
+<details><summary>Write and present results</summary>
+<blockquote id="example-writing">Turn this results section into two slides for a mixed audience. Give each slide one clear finding, preserve the uncertainty and write a short speaker note explaining the figure.</blockquote>
+<button type="button" data-copy="example-writing" hidden>Copy prompt</button><span role="status"></span></details>
+<details><summary>Check a citation</summary>
+<blockquote id="example-evidence">Check this sentence against the full paper. Show the shortest relevant passage, its page and any words that go beyond the evidence. Leave my draft unchanged.</blockquote>
+<button type="button" data-copy="example-evidence" hidden>Copy prompt</button><span role="status"></span></details></div></section>
 <section class="setup" id="install">
 <div><h2>Install from GitHub</h2>
 <p>Choose your assistant to add the marketplace. The toolkit and Zotero Local are separate plugins.</p>
@@ -58,11 +77,6 @@ agy plugin install ./research-toolkit/plugins/academic-research-toolkit</code></
 <p>For a local marketplace, extract the desktop ZIP. In the folder containing <code>plugins</code>, run <code>claude plugin marketplace add ./</code> or <code>codex plugin marketplace add .</code> and then your client’s install command above. Keep the extracted folder. For Antigravity, run <code>agy plugin install ./plugins/academic-research-toolkit</code> there.</p></details>
 </div>
 </section>
-<section class="try"><h2>Try one sentence</h2>
-<div><p>Attach a paper you can share, paste a sentence that cites it and add this prompt.</p>
-<blockquote id="prompt">Check each claim in my sentence against the full paper. Give me the shortest relevant passage, its page and any words that go beyond the evidence. If you can’t verify a claim, say why. Leave the draft unchanged.</blockquote>
-<button type="button" data-copy="prompt" hidden>Copy prompt</button><span role="status"></span>
-<p>Read the surrounding paragraph yourself. A page number makes a judgement easier to check. It can still be wrong.</p></div></section>
 <section id="zotero"><h2>Connect Zotero</h2><div>
 <p>Already connected? Use your existing tools. Otherwise, the optional desktop plugin runs <a href="https://github.com/54yyyu/zotero-mcp">Zotero MCP</a> on your computer.</p>
 <ol><li>Open Zotero. In Settings → Advanced, allow other applications on this computer to communicate with Zotero.</li>
@@ -73,11 +87,11 @@ zotero-mcp version</code></pre></li>
 <dl><dt>Claude Code</dt><dd><code>claude plugin install zotero-local@research-toolkit</code></dd><dt>Codex</dt><dd><code>codex plugin add zotero-local@research-toolkit</code></dd><dt>Antigravity</dt><dd>From the folder where you cloned the repository, run <code>agy plugin install ./research-toolkit/plugins/zotero-local</code>.</dd></dl>
 <p>Review the tools you enable. The connector can expose write tools. The skills ask for a preview and approval before saving. Keep write access off if you only need to read.</p>
 </div></section>
-<section id="contribute"><h2>Help improve the toolkit</h2>
-<div><p>Contributions are very welcome. Try a citation check with a paper you know well. Did the assistant miss a qualification, misread a table or get the page wrong?</p>
-<p><a href="https://github.com/horotat/research-toolkit/issues/new">Open a GitHub issue</a> with the assistant you used, a short example, what happened and what you expected. You can also suggest a workflow or point out a confusing setup step. No coding required.</p>
+<section id="contribute"><h2>Suggest the next skill</h2>
+<div><p>Contributions are very welcome. What do you keep doing by hand in your research? Perhaps you need to compare methods across papers or prepare a codebook for someone reusing your data. These are ideas for future skills.</p>
+<p><a href="https://github.com/horotat/research-toolkit/issues/new">Open a GitHub issue</a> with a small example. What do you start with? What should the skill produce? Which decisions should it leave to you? No coding required.</p>
 <p>Issues are public. Use a fictional example or link to a public paper. Please leave out private manuscripts, participant data and credentials.</p>
-<p>To edit a skill, improve the documentation or fix a connector, follow the <a href="https://github.com/horotat/research-toolkit/blob/main/CONTRIBUTING.md">contribution guide</a> to test your change and send a pull request.</p></div></section>
+<p>To write a new skill, improve an existing one or fix a connector, follow the <a href="https://github.com/horotat/research-toolkit/blob/main/CONTRIBUTING.md">contribution guide</a> to test your change and send a pull request.</p></div></section>
 <section id="privacy"><h2>Privacy and data use</h2><div><p>The toolkit has no central server that receives your manuscripts or Zotero library. This page serves static files through Cloudflare. It has no upload form or analytics script. Your assistant processes the text, files and tool results you share. Literature searches send queries to OpenAlex or another provider you choose. Connecting a local library can send retrieved material to your AI provider.</p><p>Use material you’re allowed to share. Check your institutional rules before using unpublished work, sensitive data or licensed articles. To stop sharing, disconnect the provider in your assistant and disable the plugin. Retention and deletion of data already shared depend on each service. See the <a href="https://openalex.org/OpenAlex_privacy_policy.pdf">OpenAlex privacy policy</a>. For toolkit questions, <a href="https://ali.mk/work/contact/">contact the maintainer</a> without including private research material.</p></div></section>
 <section id="cite"><h2>Cite the toolkit</h2><div>
 <p>Mahmoudi Kamelabad, A. (2026). <em>Academic Research Toolkit</em> (Version 0.8.1) [Software]. <a href="https://github.com/horotat/research-toolkit/releases/tag/v0.8.1">GitHub</a>.</p>

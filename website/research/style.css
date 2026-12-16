@@ -45,7 +45,9 @@ pre{padding:.8rem;background:var(--wash);border-radius:.4rem}
 .try blockquote{font-size:1.55rem;line-height:1.36;letter-spacing:-.02em;color:var(--blue);margin:1rem 0}
 button[hidden]{display:none}
 [role=status]{margin-left:1rem}
-.try p:last-child{margin:1.4rem 0 0}
+.try details[open]{padding-bottom:1.4rem}
+.example-link{display:inline-block;margin:.7rem 0 .7rem .75rem;font-size:.95rem}
+@media(max-width:390px){.example-link{margin-left:0;display:block;width:fit-content}}
 li{margin-bottom:1rem}
 ol{padding-left:1.3em}
 dt{font-weight:650}
