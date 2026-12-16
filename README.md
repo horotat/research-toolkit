@@ -21,6 +21,12 @@ Restart your client. For literature searches, authorise OpenAlex with your own a
 
 Inspect quotations, locators and conclusions yourself. Keep confidential drafts and data out of services you are not authorised to use. See [data handling](https://ai.ali.mk/research#privacy).
 
+## Contribute
+
+Contributions are very welcome. [Open an issue](https://github.com/horotat/research-toolkit/issues/new) to share a citation check that went wrong, suggest a workflow from your field or flag a confusing setup step. Please use public or fictional examples and keep private research data out of reports.
+
+The [contribution guide](https://github.com/horotat/research-toolkit/blob/main/CONTRIBUTING.md) includes a sample report, directions for editing a skill and instructions for testing and submitting a pull request.
+
 ## Build
 
 Run `python3 scripts/build.py` from a Git checkout. It rebuilds dist/ from tracked sources. The web ZIP includes only the portable plugin and its resources. The desktop ZIP contains the marketplaces and both plugins. Verify downloads using [SHA256SUMS](https://ai.ali.mk/research/SHA256SUMS). Run `claude plugin validate .` and `agy plugin validate` on each plugin directory before a release.
